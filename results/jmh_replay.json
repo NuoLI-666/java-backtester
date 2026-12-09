@@ -1,0 +1,108 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.github.nuoli666.backtester.bench.ReplayBenchmark.marketMaker",
+        "mode" : "ss",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "17.0.21.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.21.1+2",
+        "warmupIterations" : 1,
+        "warmupTime" : "single-shot",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "single-shot",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "path" : "data/BTCUSDT-aggTrades-2026-11.zip"
+        },
+        "primaryMetric" : {
+            "score" : 14.688374550666666,
+            "scoreError" : 3.230942655917283,
+            "scoreConfidence" : [
+                11.457431894749384,
+                17.919317206583948
+            ],
+            "scorePercentiles" : {
+                "0.0" : 14.549214488,
+                "50.0" : 14.628186068,
+                "90.0" : 14.887723096,
+                "95.0" : 14.887723096,
+                "99.0" : 14.887723096,
+                "99.9" : 14.887723096,
+                "99.99" : 14.887723096,
+                "99.999" : 14.887723096,
+                "99.9999" : 14.887723096,
+                "100.0" : 14.887723096
+            },
+            "scoreUnit" : "s/op",
+            "rawData" : [
+                [
+                    14.887723096,
+                    14.628186068,
+                    14.549214488
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.github.nuoli666.backtester.bench.ReplayBenchmark.noop",
+        "mode" : "ss",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "17.0.21.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.21.1+2",
+        "warmupIterations" : 1,
+        "warmupTime" : "single-shot",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "single-shot",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "path" : "data/BTCUSDT-aggTrades-2026-11.zip"
+        },
+        "primaryMetric" : {
+            "score" : 13.407698814666668,
+            "scoreError" : 0.8873214704620581,
+            "scoreConfidence" : [
+                12.52037734420461,
+                14.295020285128727
+            ],
+            "scorePercentiles" : {
+                "0.0" : 13.373195188,
+                "50.0" : 13.386574975,
+                "90.0" : 13.463326281,
+                "95.0" : 13.463326281,
+                "99.0" : 13.463326281,
+                "99.9" : 13.463326281,
+                "99.99" : 13.463326281,
+                "99.999" : 13.463326281,
+                "99.9999" : 13.463326281,
+                "100.0" : 13.463326281
+            },
+            "scoreUnit" : "s/op",
+            "rawData" : [
+                [
+                    13.463326281,
+                    13.386574975,
+                    13.373195188
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

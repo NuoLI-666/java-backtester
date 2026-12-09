@@ -7,7 +7,34 @@ An event-driven backtesting platform in Java 17: it replays a month of Binance B
 
 <!-- RESULTS:START -->
 
-Results are generated on GitHub Actions by the [Results workflow](.github/workflows/results.yml), which downloads the data, runs `scripts/run_all.sh` and rewrites this section from the files in `results/`. Until it has run, this section stays empty on purpose: no number here is typed by hand.
+**Key result:** replaying **33,784,026** BTCUSDT trades (one month) through the engine takes **13.4 s** (≈ 2.52 M events/s); the matching engine processes **11.86 M messages/s** (JMH); the market maker's monthly PnL before fees goes from **-3,222.75 USDT at 0 ms** to **-4,987.96 USDT at 50 ms** of latency.
+
+![Market maker PnL vs latency](results/mm_latency_pnl.png)
+
+| Experiment | Strategy | Latency (ms) | Fees (bp) | PnL (USDT) | Sharpe (ann.) | Max drawdown (USDT) | Fills | Fill ratio | Turnover | Kill-switch |
+|---|---|---|---|---|---|---|---|---|---|---|
+| mm_latency_gross | FixedSpreadMarketMaker | 0 | 0 | -3,222.75 | -35.42 | 3,266.07 | 284,748 | 0.014 | 320.0 | no |
+| mm_latency_net | FixedSpreadMarketMaker | 0 | 10 | -5,003.20 | -44.09 | 5,003.20 | 32,898 | 0.006 | 44.3 | yes |
+| mm_latency_gross | FixedSpreadMarketMaker | 1 | 0 | -5,006.77 | -56.92 | 5,007.37 | 475,533 | 0.022 | 474.7 | yes |
+| mm_latency_net | FixedSpreadMarketMaker | 1 | 10 | -5,001.49 | -71.05 | 5,001.49 | 36,324 | 0.010 | 45.0 | yes |
+| mm_latency_gross | FixedSpreadMarketMaker | 5 | 0 | -4,996.24 | -59.04 | 5,001.09 | 451,055 | 0.022 | 450.1 | yes |
+| mm_latency_net | FixedSpreadMarketMaker | 5 | 10 | -5,014.84 | -69.83 | 5,014.84 | 36,299 | 0.010 | 45.3 | yes |
+| mm_latency_gross | FixedSpreadMarketMaker | 10 | 0 | -4,998.06 | -59.07 | 5,005.36 | 443,626 | 0.023 | 441.9 | yes |
+| mm_latency_net | FixedSpreadMarketMaker | 10 | 10 | -5,021.78 | -70.49 | 5,021.78 | 35,801 | 0.010 | 44.7 | yes |
+| mm_latency_gross | FixedSpreadMarketMaker | 50 | 0 | -4,987.96 | -57.41 | 5,001.79 | 412,464 | 0.022 | 412.7 | yes |
+| mm_latency_net | FixedSpreadMarketMaker | 50 | 10 | -5,009.36 | -72.32 | 5,009.36 | 35,142 | 0.010 | 44.4 | yes |
+| ma_gross | MovingAverageCrossover | 5 | 0 | -987.29 | -6.66 | 1,127.22 | 907 | 1.000 | 61.3 | no |
+| ma_net | MovingAverageCrossover | 5 | 10 | -4,998.84 | -41.20 | 5,003.64 | 565 | 1.000 | 40.6 | yes |
+
+| Benchmark (JMH) | Score |
+|---|---|
+| Matching engine, synthetic order flow | 11.86 ± 0.27 M messages/s |
+| Replay of the month, no strategy | 13.4 ± 0.9 s (2.52 M events/s) |
+| Replay of the month, market maker at 5 ms | 14.7 ± 3.2 s |
+
+Data: 33,784,026 aggTrades imported into SQLite in 35.8 s; 43,200 one-minute bars built in SQL in 16.8 s. Tests: 25 JUnit tests, 0 failures, 0 errors. Machine: runner: GitHub Actions ubuntu-latest; cpus: 4; Model name:                              AMD EPYC 9V74 80-Core Processor; openjdk version "17.0.21.1" 2026-11-17.
+
+![Cumulative PnL](results/equity_curves.png)
 
 <!-- RESULTS:END -->
 
