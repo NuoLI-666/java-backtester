@@ -1,0 +1,8 @@
+target/
+*.db
+*.db-journal
+data/*.zip
+data/*.csv
+!data/sample_*.csv
+results/*.db
+__pycache__/
