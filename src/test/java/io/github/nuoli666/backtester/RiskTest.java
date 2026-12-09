@@ -58,8 +58,9 @@ class RiskTest {
         assertTrue(r.killSwitchTriggered());
         assertEquals(0, r.position(), "position not flattened");
         assertEquals(0, callsAfterKill[0], "strategy still called after the kill-switch");
-        // Loss is capped around the threshold: killed after the first minute beyond 500 USDT.
-        assertTrue(r.pnl() < -500 && r.pnl() > -800, "pnl " + r.pnl());
+        // Bought at 89,900; equity is marked once a minute, so the switch fires at a 600 USDT
+        // drawdown (first mark beyond 500) and the flattening order fills one trade later at 89,100.
+        assertEquals(-800.0, r.pnl(), 1e-6);
         assertTrue(risk.killedAt() > 0);
     }
 }

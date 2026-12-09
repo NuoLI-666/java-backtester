@@ -68,8 +68,9 @@ class EngineTest {
         }
     }
 
+    /** Tight quotes (0.1 bp = 90 ticks at 90,000 USDT) so the synthetic tapes trade through them. */
     private static Strategy marketMaker() {
-        return new FixedSpreadMarketMaker(2.0, 1_000_000, 5_000_000, 30_000_000, 1.0);
+        return new FixedSpreadMarketMaker(0.1, 1_000_000, 5_000_000, 30_000_000, 10.0);
     }
 
     private static Strategy crossover() {

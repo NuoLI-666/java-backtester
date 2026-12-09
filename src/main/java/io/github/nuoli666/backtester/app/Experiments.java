@@ -22,7 +22,7 @@ public final class Experiments {
     static final long MM_MAX_INVENTORY = 5_000_000L; // 0.05 BTC
     static final double MM_HALF_SPREAD_BP = 2.0;
     static final long MM_REFRESH_MICROS = 1_000_000L; // re-quote at least every second
-    static final double MM_REPRICE_BP = 1.0;
+    static final double MM_REPRICE_BP = 3.0;    // above the half-spread: quotes can be hit before re-centring
     static final int MA_FAST = 20;
     static final int MA_SLOW = 60;
     static final long MA_QTY = 5_000_000L;           // 0.05 BTC

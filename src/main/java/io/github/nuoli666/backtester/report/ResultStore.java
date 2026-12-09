@@ -39,16 +39,16 @@ public final class ResultStore {
                 "INSERT INTO runs (experiment, strategy, latency_ms, maker_fee_bp, taker_fee_bp, pnl, return_pct, sharpe, "
                         + "max_drawdown, max_drawdown_pct, fill_ratio, turnover, fees, fills, maker_fills, rejected_orders, "
                         + "kill_switch, market_events, total_events, elapsed_ms) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                Statement.RETURN_GENERATED_KEYS)) {
+                Statement.NO_GENERATED_KEYS)) {
             Object[] v = {experiment, r.strategy(), latencyMs, makerBp, takerBp, m.pnl(), m.returnPct(), m.sharpe(),
                 m.maxDrawdown(), m.maxDrawdownPct(), m.fillRatio(), m.turnover(), m.fees(), m.fills(), m.makerFills(),
                 m.rejectedOrders(), m.killSwitch() ? 1 : 0, r.marketEvents(), r.totalEvents(), elapsedMs};
             for (int i = 0; i < v.length; i++) ps.setObject(i + 1, v[i]);
             ps.executeUpdate();
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                keys.next();
-                id = keys.getLong(1);
-            }
+        }
+        try (Statement s = conn.createStatement(); ResultSet keys = s.executeQuery("SELECT last_insert_rowid()")) {
+            keys.next();
+            id = keys.getLong(1);
         }
         conn.setAutoCommit(false);
         try (PreparedStatement ps = conn.prepareStatement("INSERT INTO equity VALUES (?,?,?,?)")) {

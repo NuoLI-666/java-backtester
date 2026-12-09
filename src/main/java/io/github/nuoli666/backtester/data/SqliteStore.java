@@ -72,6 +72,7 @@ public final class SqliteStore implements AutoCloseable {
                     FROM g JOIN trades f ON f.trade_id = g.first_id JOIN trades l ON l.trade_id = g.last_id
                     ORDER BY g.minute""");
             try (ResultSet rs = s.executeQuery("SELECT COUNT(*) FROM bars_1m")) {
+                rs.next();
                 return rs.getLong(1);
             }
         }

@@ -11,7 +11,7 @@ final class Synthetic {
 
     private Synthetic() {}
 
-    /** Random-walk tape: one trade every 0.1 to 3 s, price moves of up to +/- 5 ticks. */
+    /** Random-walk tape: one trade every 0.1 to 3 s, price moves of up to +/- 50 ticks (0.50 USDT). */
     static List<MarketEvent> tape(long seed, int n) {
         Random rng = new Random(seed);
         List<MarketEvent> out = new ArrayList<>(n);
@@ -19,7 +19,7 @@ final class Synthetic {
         long px = 9_000_000L; // 90,000.00 USDT
         for (int i = 0; i < n; i++) {
             ts += 100_000 + rng.nextInt(2_900_000);
-            px += rng.nextInt(11) - 5;
+            px += rng.nextInt(101) - 50;
             out.add(new MarketEvent(ts, i, px, 100_000 + rng.nextInt(5_000_000), rng.nextBoolean()));
         }
         return out;
