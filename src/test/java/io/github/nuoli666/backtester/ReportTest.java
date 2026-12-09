@@ -29,8 +29,8 @@ class ReportTest {
     @Test
     void sharpeDrawdownAndRatios() {
         Metrics m = Metrics.of(result(1_010, 1_000, 1_030, 990, 1_020));
-        // Minute changes from 1000: +10, -10, +30, -40, +30 -> mean 4, sample sd = sqrt(830)
-        assertEquals(4 / Math.sqrt(830) * Math.sqrt(525_600), m.sharpe(), 1e-9);
+        // Minute changes from 1000: +10, -10, +30, -40, +30 -> mean 4, sample sd = sqrt(880)
+        assertEquals(4 / Math.sqrt(880) * Math.sqrt(525_600), m.sharpe(), 1e-9);
         assertEquals(40, m.maxDrawdown(), 1e-12); // peak 1030 -> 990
         assertEquals(4.0, m.maxDrawdownPct(), 1e-12);
         assertEquals(20, m.pnl(), 1e-12);
